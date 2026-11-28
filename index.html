@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080604">
 <title>azh — Profile</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap');
 
@@ -233,59 +234,42 @@ nav button.active{
   letter-spacing:.5px;
 }
 
-@keyframes rise{
-  from{opacity:0;transform:translateY(18px) scale(.985)}
-  to{opacity:1;transform:none}
-}
-
-@keyframes tabIn{
-  from{opacity:0;transform:translateY(8px)}
-  to{opacity:1;transform:none}
-}
-
-@media(max-width:480px){
-  .shell{margin-top:30px}
-  .content{padding:20px 13px}
-  .friend-grid{grid-template-columns:1fr}
-}
-
-@media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-  }
-}
-
 /* MUSIC PLAYER */
 
 .music-player{
   margin:14px auto 0;
-  width:min(610px,calc(100% - 28px));
-  border:1px solid rgba(255,208,0,.28);
+  width:100%;
+  border:1px solid var(--line);
   border-radius:22px;
-  background:rgba(28,23,10,.9);
+  background:var(--panel);
   backdrop-filter:blur(16px);
-  padding:15px 16px;
-  color:#f2f0d8;
+  padding:16px 18px 13px;
+  color:var(--text);
   box-shadow:0 15px 45px #0008;
   animation:rise .9s .1s both;
+  transition:border-color .25s;
+}
+
+.music-player:hover{
+  border-color:rgba(255,208,0,.35);
 }
 
 .music-top{
   display:flex;
   align-items:center;
-  gap:12px;
+  gap:13px;
 }
 
 .music-art{
-  width:42px;
-  height:42px;
-  border-radius:13px;
-  background:linear-gradient(145deg,#FFD000,#574509);
+  width:43px;
+  height:43px;
+  border-radius:14px;
+  background:rgba(255,208,0,.1);
+  border:1px solid rgba(255,208,0,.25);
   display:grid;
   place-items:center;
-  color:#211a05;
-  font-size:18px;
+  color:var(--accent);
+  font-size:19px;
   flex-shrink:0;
 }
 
@@ -300,14 +284,15 @@ nav button.active{
   overflow:hidden;
   text-overflow:ellipsis;
   font-size:12px;
-  color:#FFE36B;
+  font-weight:500;
+  color:var(--accent);
 }
 
 .track-info small{
   display:block;
-  color:#a99b64;
+  color:var(--muted);
   font-size:10px;
-  margin-top:4px;
+  margin-top:5px;
 }
 
 .music-controls{
@@ -316,128 +301,107 @@ nav button.active{
   gap:7px;
 }
 
-.music-controls button,.playlist-toggle{
-  border:1px solid rgba(255,208,0,.24);
-  background:#ffffff08;
-  color:#ffe9a0;
+.music-controls button{
+  width:33px;
+  height:33px;
+  border:1px solid rgba(255,208,0,.18);
+  background:rgba(255,255,255,.025);
+  color:#d8cba6;
   border-radius:12px;
   cursor:pointer;
-  transition:.2s;
+  font-size:15px;
+  transition:.2s ease;
 }
 
-.music-controls button{
-  width:34px;
-  height:34px;
-  font-size:14px;
-}
-
-.music-controls button:hover,.playlist-toggle:hover{
-  background:rgba(255,208,0,.15);
-  border-color:var(--accent);
+.music-controls button:hover{
   transform:translateY(-2px);
+  border-color:var(--accent);
+  background:rgba(255,208,0,.1);
+  color:var(--accent);
 }
 
 .music-controls #musicPlay{
-  background:rgba(255,208,0,.2);
+  background:rgba(255,208,0,.13);
+  border-color:rgba(255,208,0,.35);
   color:var(--accent);
-  font-size:16px;
+  font-size:14px;
 }
 
 .music-progress{
   display:flex;
   align-items:center;
-  gap:9px;
-  margin-top:12px;
-  color:#a99b64;
+  gap:10px;
+  margin-top:15px;
+  color:var(--muted);
   font-size:9px;
 }
 
 .music-progress input{
   flex:1;
-  accent-color:var(--accent);
-  height:4px;
+  appearance:none;
+  height:3px;
+  border-radius:10px;
+  outline:none;
+  background:rgba(255,255,255,.12);
   cursor:pointer;
 }
 
-.music-bottom{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:10px;
-  margin-top:10px;
+.music-progress input::-webkit-slider-thumb{
+  appearance:none;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 8px rgba(255,208,0,.35);
 }
 
-.playlist-toggle{
-  padding:7px 11px;
-  font:inherit;
-  font-size:10px;
+.music-progress input::-moz-range-thumb{
+  width:9px;
+  height:9px;
+  border:0;
+  border-radius:50%;
+  background:var(--accent);
 }
 
-.volume-wrap{
-  display:flex;
-  align-items:center;
-  gap:7px;
-  color:#e4c64d;
-  font-size:12px;
+@keyframes rise{
+  from{opacity:0;transform:translateY(18px) scale(.985)}
+  to{opacity:1;transform:none}
 }
 
-.volume-wrap input{
-  width:78px;
-  accent-color:var(--accent);
+@keyframes tabIn{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:none}
 }
-
-.playlist{
-  display:none;
-  margin-top:12px;
-  padding-top:10px;
-  border-top:1px solid rgba(255,208,0,.17);
-  gap:6px;
-}
-
-.playlist.open{
-  display:grid;
-  animation:tabIn .25s ease;
-}
-
-.song-option{
-  width:100%;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  text-align:left;
-  gap:10px;
-  padding:10px 11px;
-  border:1px solid transparent;
-  border-radius:12px;
-  background:#ffffff05;
-  color:#e8dfb5;
-  font:inherit;
-  font-size:10px;
-  cursor:pointer;
-  transition:.2s;
-}
-
-.song-option:hover,.song-option.active{
-  background:rgba(255,208,0,.12);
-  border-color:rgba(255,208,0,.35);
-}
-
-.song-option small{color:#b4a15a}
 
 @media(max-width:480px){
-  .music-player{padding:13px}
+  .shell{margin-top:30px}
+  .content{padding:20px 13px}
+  .friend-grid{grid-template-columns:1fr}
+  .music-player{padding:14px}
   .music-controls{gap:5px}
-  .music-controls button{width:31px;height:31px}
-  .volume-wrap input{width:60px}
+  .music-controls button{
+    width:30px;
+    height:30px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;
+    transition-duration:.01ms!important;
+  }
 }
 </style>
 </head>
 
 <body>
+
 <canvas id="space"></canvas>
 
 <main class="shell">
+
 <section class="panel">
+
 <header class="profile-head">
   <div class="avatar">
     <img src="avatar.png" alt="azh profile picture">
@@ -451,10 +415,17 @@ nav button.active{
 </nav>
 
 <div class="content">
+
 <section class="tab active" id="home">
   <div class="details">
-    <div class="detail"><small>AGE</small><strong>14</strong></div>
-    <div class="detail"><small>BIRTHDAY</small><strong>10/22</strong></div>
+    <div class="detail">
+      <small>AGE</small>
+      <strong>14</strong>
+    </div>
+    <div class="detail">
+      <small>BIRTHDAY</small>
+      <strong>10/22</strong>
+    </div>
   </div>
 </section>
 
@@ -469,21 +440,29 @@ nav button.active{
     <div class="friend"><div class="friend-avatar">D</div><div>drip<small>Friend</small></div></div>
   </div>
 </section>
+
 </div>
 </section>
 
+<!-- MUSIC PLAYER -->
+
 <section class="music-player" aria-label="Music player">
+
   <div class="music-top">
-    <div class="music-art" aria-hidden="true">♫</div>
+
+    <div class="music-art">♫</div>
+
     <div class="track-info">
       <strong id="trackTitle">You Not The Same</strong>
       <small id="trackArtist">tilekid</small>
     </div>
+
     <div class="music-controls">
-      <button id="musicPrev" type="button" aria-label="Previous song" title="Previous">‹</button>
-      <button id="musicPlay" type="button" aria-label="Play music" title="Play">▶</button>
-      <button id="musicNext" type="button" aria-label="Next song" title="Next">›</button>
+      <button id="musicPrev" type="button" aria-label="Previous song">‹</button>
+      <button id="musicPlay" type="button" aria-label="Play music">▶</button>
+      <button id="musicNext" type="button" aria-label="Next song">›</button>
     </div>
+
   </div>
 
   <div class="music-progress">
@@ -492,23 +471,16 @@ nav button.active{
     <span id="musicDuration">0:00</span>
   </div>
 
-  <div class="music-bottom">
-    <button class="playlist-toggle" id="playlistToggle" type="button" aria-expanded="false">☷ Playlist · 2 songs</button>
-    <label class="volume-wrap" title="Volume">♪ <input id="musicVolume" type="range" min="0" max="1" step=".01" value=".65" aria-label="Volume"></label>
-  </div>
-
-  <div class="playlist" id="playlist">
-    <button class="song-option active" type="button" data-song="0"><span>You Not The Same</span><small>tilekid</small></button>
-    <button class="song-option" type="button" data-song="1"><span>Six Forty Seven</span><small>Instupendo</small></button>
-  </div>
 </section>
 
 <audio id="profileAudio" preload="metadata"></audio>
 
 <div class="footer">✦ azh ✦</div>
+
 </main>
 
 <script>
+
 /* ANIMATED STAR BACKGROUND */
 
 const canvas=document.getElementById('space');
@@ -644,6 +616,7 @@ function animate(time){
 resize();
 requestAnimationFrame(animate);
 
+
 /* PROFILE TABS */
 
 document.querySelectorAll('nav button').forEach(btn=>{
@@ -659,6 +632,7 @@ document.querySelectorAll('nav button').forEach(btn=>{
     });
   });
 });
+
 
 /* MUSIC PLAYER */
 
@@ -678,10 +652,8 @@ const tracks=[
 const audio=document.getElementById('profileAudio');
 const playButton=document.getElementById('musicPlay');
 const seek=document.getElementById('musicSeek');
-const playlist=document.getElementById('playlist');
 
 let currentTrack=0;
-audio.volume=.65;
 
 function formatTime(seconds){
   if(!Number.isFinite(seconds))return '0:00';
@@ -702,18 +674,13 @@ function loadTrack(index,autoplay=false){
   document.getElementById('trackTitle').textContent=track.title;
   document.getElementById('trackArtist').textContent=track.artist;
 
-  document.querySelectorAll('.song-option').forEach((button,i)=>{
-    button.classList.toggle('active',i===currentTrack);
-  });
-
   seek.value=0;
 
   document.getElementById('musicCurrent').textContent='0:00';
   document.getElementById('musicDuration').textContent='0:00';
 
-  if(autoplay){
-    playTrack();
-  }else{
+  if(autoplay)playTrack();
+  else{
     playButton.textContent='▶';
     playButton.setAttribute('aria-label','Play music');
   }
@@ -722,11 +689,8 @@ function loadTrack(index,autoplay=false){
 async function playTrack(){
   try{
     await audio.play();
-    playButton.textContent='Ⅱ';
-    playButton.setAttribute('aria-label','Pause music');
   }catch(error){
     playButton.textContent='▶';
-    playButton.setAttribute('aria-label','Play music');
   }
 }
 
@@ -735,8 +699,6 @@ playButton.addEventListener('click',()=>{
     playTrack();
   }else{
     audio.pause();
-    playButton.textContent='▶';
-    playButton.setAttribute('aria-label','Play music');
   }
 });
 
@@ -748,21 +710,14 @@ document.getElementById('musicNext').addEventListener('click',()=>{
   loadTrack(currentTrack+1,true);
 });
 
-document.querySelectorAll('.song-option').forEach(button=>{
-  button.addEventListener('click',()=>{
-    loadTrack(Number(button.dataset.song),true);
-  });
+audio.addEventListener('play',()=>{
+  playButton.textContent='Ⅱ';
+  playButton.setAttribute('aria-label','Pause music');
 });
 
-document.getElementById('playlistToggle').addEventListener('click',()=>{
-  const isOpen=playlist.classList.toggle('open');
-
-  document.getElementById('playlistToggle')
-    .setAttribute('aria-expanded',String(isOpen));
-});
-
-document.getElementById('musicVolume').addEventListener('input',event=>{
-  audio.volume=Number(event.target.value);
+audio.addEventListener('pause',()=>{
+  playButton.textContent='▶';
+  playButton.setAttribute('aria-label','Play music');
 });
 
 audio.addEventListener('loadedmetadata',()=>{
@@ -772,7 +727,9 @@ audio.addEventListener('loadedmetadata',()=>{
 
 audio.addEventListener('timeupdate',()=>{
   if(Number.isFinite(audio.duration)&&audio.duration>0){
-    seek.value=String(Math.round(audio.currentTime/audio.duration*1000));
+    seek.value=String(
+      Math.round(audio.currentTime/audio.duration*1000)
+    );
 
     document.getElementById('musicCurrent').textContent=
       formatTime(audio.currentTime);
@@ -781,7 +738,8 @@ audio.addEventListener('timeupdate',()=>{
 
 seek.addEventListener('input',()=>{
   if(Number.isFinite(audio.duration)&&audio.duration>0){
-    audio.currentTime=(Number(seek.value)/1000)*audio.duration;
+    audio.currentTime=
+      (Number(seek.value)/1000)*audio.duration;
   }
 });
 
@@ -789,17 +747,9 @@ audio.addEventListener('ended',()=>{
   loadTrack(currentTrack+1,true);
 });
 
-audio.addEventListener('pause',()=>{
-  playButton.textContent='▶';
-  playButton.setAttribute('aria-label','Play music');
-});
-
-audio.addEventListener('play',()=>{
-  playButton.textContent='Ⅱ';
-  playButton.setAttribute('aria-label','Pause music');
-});
-
 loadTrack(0,false);
+
 </script>
+
 </body>
 </html>
