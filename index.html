@@ -6,614 +6,210 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#080604">
 <title>azh — Profile</title>
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap');
-
-:root {
-  --accent: #FF5D00;
-  --bg: #080604;
-  --panel: rgba(16,12,9,.88);
-  --line: rgba(255,93,0,.2);
-  --text: #f5eee8;
-  --muted: #a3978c;
-}
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse at 15% 20%, #1c1009 0%, transparent 42%),
-    radial-gradient(ellipse at 85% 75%, #1b1009 0%, transparent 45%),
-    #080604;
-  color: var(--text);
-  font-family: 'IBM Plex Mono', monospace;
-  font-size: 12px;
-  overflow-x: hidden;
-}
-
-#space {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: -1;
-  pointer-events: none;
-}
-
-.shell {
-  width: min(610px,calc(100% - 28px));
-  margin: clamp(32px,8vh,76px) auto 35px;
-  position: relative;
-}
-
-.panel {
-  border: 1px solid var(--line);
-  border-radius: 25px;
-  background: var(--panel);
-  box-shadow: 0 18px 65px #0009;
-  backdrop-filter: blur(16px);
-  overflow: hidden;
-  animation: rise .85s cubic-bezier(.2,.8,.2,1) both;
-}
-
-.profile-head {
-  text-align: center;
-  padding: 30px 18px 23px;
-}
-
-.avatar {
-  width: 88px;
-  height: 88px;
-  border: 1px solid rgba(255,93,0,.6);
-  border-radius: 50%;
-  margin: 0 auto 13px;
-  background: radial-gradient(circle at 38% 30%,#713519,#211309 62%,#090604);
-  box-shadow: inset 0 0 18px #fff1;
-  overflow: hidden;
-  transition: transform .35s,border-color .35s;
-}
-
-.avatar:hover {
-  transform: scale(1.07) rotate(4deg);
-  border-color: #FF5D00;
-}
-
-.avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-h1 {
-  font-family: 'Space Grotesk',sans-serif;
-  font-size: 29px;
-  letter-spacing: 1px;
-  margin: 0;
-  font-weight: 600;
-  color: #FF5D00;
-}
-
-nav {
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  padding: 12px;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-nav button {
-  background: rgba(255,255,255,.025);
-  border: 1px solid transparent;
-  border-radius: 999px;
-  color: #b4a69a;
-  font: inherit;
-  padding: 9px 19px;
-  cursor: pointer;
-  transition: .25s ease;
-}
-
-nav button:hover {
-  transform: translateY(-3px);
-  border-color: var(--line);
-  color: white;
-  background: rgba(255,93,0,.1);
-}
-
-nav button:active {
-  transform: scale(.94);
-}
-
-nav button.active {
-  background: rgba(255,93,0,.16);
-  border-color: rgba(255,93,0,.5);
-  color: #FF5D00;
-}
-
-.content {
-  padding: 24px 22px 27px;
-  min-height: 150px;
-}
-
-.tab {
-  display: none;
-  animation: tabIn .38s ease;
-}
-
-.tab.active {
-  display: block;
-}
-
-.details {
-  display: flex;
-  justify-content: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.detail {
-  min-width: 145px;
-  text-align: center;
-  padding: 14px 18px;
-  border: 1px solid rgba(255,93,0,.2);
-  border-radius: 17px;
-  background: rgba(255,255,255,.035);
-  transition: .25s ease;
-}
-
-.detail:hover {
-  transform: translateY(-4px);
-  border-color: #FF5D00;
-  background: rgba(255,93,0,.08);
-}
-
-.detail small {
-  display: block;
-  color: var(--muted);
-  font-size: 10px;
-  margin-bottom: 8px;
-}
-
-.detail strong {
-  font-size: 14px;
-  font-weight: 500;
-  color: #FF8A45;
-}
-
-.friend-grid {
-  display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 11px;
-}
-
-.friend {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-  border: 1px solid rgba(255,93,0,.17);
-  border-radius: 16px;
-  background: rgba(255,255,255,.025);
-  padding: 12px;
-  color: #f0e5db;
-  transition: .25s ease;
-}
-
-.friend:hover {
-  transform: translateY(-4px) scale(1.015);
-  border-color: #FF5D00;
-  background: rgba(255,93,0,.08);
-}
-
-.friend-avatar {
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  background: linear-gradient(140deg,#87330b,#29170b);
-  border: 1px solid #FF5D00;
-  display: grid;
-  place-items: center;
-  color: #fff0df;
-  font-size: 12px;
-  flex-shrink: 0;
-}
-
-.friend small {
-  display: block;
-  color: #a3978c;
-  margin-top: 4px;
-  font-size: 10px;
-}
-
-.footer {
-  text-align: center;
-  color: #776354;
-  font-size: 10px;
-  margin: 13px 0 0;
-  letter-spacing: .5px;
-}
-
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(.985);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes tabIn {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media(max-width:480px) {
-  .shell { margin-top: 30px; }
-  .content { padding: 20px 13px; }
-  .friend-grid { grid-template-columns: 1fr; }
-}
-
-@media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
-    animation-duration:.01ms!important;
-    transition-duration:.01ms!important;
-  }
-}
+:root{--accent:#FF5D00;--bg:#080604;--panel:rgba(16,12,9,.88);--line:rgba(255,93,0,.2);--text:#f5eee8;--muted:#a3978c}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 20%,#1c1009 0%,transparent 42%),radial-gradient(ellipse at 85% 75%,#1b1009 0%,transparent 45%),#080604;color:var(--text);font-family:'IBM Plex Mono',monospace;font-size:12px;overflow-x:hidden}
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.shell{width:min(610px,calc(100% - 28px));margin:clamp(32px,8vh,76px) auto 35px;position:relative}
+.panel{border:1px solid var(--line);border-radius:25px;background:var(--panel);box-shadow:0 18px 65px #0009;backdrop-filter:blur(16px);overflow:hidden;animation:rise .85s cubic-bezier(.2,.8,.2,1) both}
+.profile-head{text-align:center;padding:30px 18px 23px}
+.avatar{width:88px;height:88px;border:1px solid #FF5D00;border-radius:50%;margin:0 auto 13px;background:#211309;overflow:hidden;transition:transform .35s,border-color .35s;box-shadow:0 0 0 3px rgba(255,93,0,.06)}
+.avatar:hover{transform:scale(1.07) rotate(4deg);border-color:#ff8845}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+h1{font-family:'Space Grotesk',sans-serif;font-size:29px;letter-spacing:1px;margin:0;font-weight:600;color:#FF5D00}
+nav{display:flex;justify-content:center;gap:8px;padding:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+nav button{background:rgba(255,255,255,.025);border:1px solid transparent;border-radius:999px;color:#b4a69a;font:inherit;padding:9px 19px;cursor:pointer;transition:transform .25s,background .25s,color .25s,border-color .25s,box-shadow .25s}
+nav button:hover{transform:translateY(-3px);border-color:var(--line);color:white;background:rgba(255,93,0,.1);box-shadow:0 6px 18px rgba(255,93,0,.1)}
+nav button:active{transform:scale(.94)}
+nav button.active{background:rgba(255,93,0,.16);border-color:rgba(255,93,0,.5);color:#FF5D00}
+.content{padding:24px 22px 27px;min-height:150px}
+.tab{display:none;animation:tabIn .38s ease}
+.tab.active{display:block}
+.details{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.detail{min-width:145px;text-align:center;padding:14px 18px;border:1px solid rgba(255,93,0,.2);border-radius:17px;background:rgba(255,255,255,.035);transition:.25s ease}
+.detail:hover{transform:translateY(-4px);border-color:#FF5D00;background:rgba(255,93,0,.08)}
+.detail small{display:block;color:var(--muted);font-size:10px;margin-bottom:8px}
+.detail strong{font-size:14px;font-weight:500;color:#FF8A45}
+.friend-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.friend{display:flex;align-items:center;gap:11px;border:1px solid rgba(255,93,0,.17);border-radius:16px;background:rgba(255,255,255,.025);padding:12px;color:#f0e5db;transition:.25s ease;min-width:0}
+.friend:hover{transform:translateY(-4px) scale(1.015);border-color:#FF5D00;background:rgba(255,93,0,.08)}
+.friend-avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(140deg,#87330b,#29170b);border:1px solid #FF5D00;display:grid;place-items:center;color:#fff0df;font-size:12px;flex-shrink:0}
+.friend small{display:block;color:#FF8A45;margin-top:4px;font-size:10px}
+.footer{text-align:center;color:#776354;font-size:10px;margin:13px 0 0;letter-spacing:.5px}
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes tabIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:480px){.shell{margin-top:30px}.content{padding:20px 13px}.friend-grid{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 </head>
-
 <body>
-
 <canvas id="space"></canvas>
-
 <main class="shell">
-
 <section class="panel">
-
 <header class="profile-head">
-
-<div class="avatar">
-  <img id="avatarImg" alt="" hidden>
-</div>
-
-<h1>azh</h1>
-
+  <div class="avatar"><img src="avatar.png" alt="azh profile picture"></div>
+  <h1>azh</h1>
 </header>
-
-<nav>
+<nav aria-label="Profile sections">
   <button class="active" data-tab="home">Home</button>
   <button data-tab="friends">Friends</button>
 </nav>
-
 <div class="content">
-
 <section class="tab active" id="home">
-
-<div class="details">
-
-<div class="detail">
-  <small>AGE</small>
-  <strong>14</strong>
-</div>
-
-<div class="detail">
-  <small>BIRTHDAY</small>
-  <strong>10/22</strong>
-</div>
-
-</div>
+  <div class="details">
+    <div class="detail"><small>AGE</small><strong>14</strong></div>
+    <div class="detail"><small>BIRTHDAY</small><strong>10/22</strong></div>
+  </div>
 </section>
-
 <section class="tab" id="friends">
-
-<div class="friend-grid">
-
-<div class="friend">
-  <div class="friend-avatar">A</div>
-  <div>a11t1<small>Best Friend</small></div>
-</div>
-
-<div class="friend">
-  <div class="friend-avatar">N</div>
-  <div>nolan8420<small>Friend</small></div>
-</div>
-
-<div class="friend">
-  <div class="friend-avatar">D</div>
-  <div>duckdabro<small>Friend</small></div>
-</div>
-
-<div class="friend">
-  <div class="friend-avatar">I</div>
-  <div>insomnia<small>Friend</small></div>
-</div>
-
-<div class="friend">
-  <div class="friend-avatar">P</div>
-  <div>phg<small>Friend</small></div>
-</div>
-
-<div class="friend">
-  <div class="friend-avatar">F</div>
-  <div>fartboy<small>Friend</small></div>
-</div>
-
-<div class="friend">
-  <div class="friend-avatar">D</div>
-  <div>drip<small>Friend</small></div>
-</div>
-
+  <div class="friend-grid">
+    <div class="friend"><div class="friend-avatar">A</div><div>a11t1<small>Best Friend</small></div></div>
+    <div class="friend"><div class="friend-avatar">N</div><div>nolan8420<small>Best Friend</small></div></div>
+    <div class="friend"><div class="friend-avatar">D</div><div>duckdabro<small>Best Friend</small></div></div>
+    <div class="friend"><div class="friend-avatar">I</div><div>insomnia<small>Best Friend</small></div></div>
+    <div class="friend"><div class="friend-avatar">P</div><div>phg<small>Friend</small></div></div>
+    <div class="friend"><div class="friend-avatar">F</div><div>fartboy<small>Friend</small></div></div>
+    <div class="friend"><div class="friend-avatar">D</div><div>drip<small>Friend</small></div></div>
+  </div>
+</section>
 </div>
 </section>
-
-</div>
-</section>
-
 <div class="footer">✦ azh ✦</div>
-
 </main>
-
 <script>
+const canvas=document.getElementById('space'),ctx=canvas.getContext('2d');
+let w,h,dpr,stars=[],shootingStars=[];
+const mouse={x:-1000,y:-1000};
 
-// INTERACTIVE BACKGROUND
-
-const canvas = document.getElementById('space');
-const ctx = canvas.getContext('2d');
-
-let w, h, dpr;
-let stars = [];
-let shootingStars = [];
-
-let mouse = {
-  x: -1000,
-  y: -1000
-};
-
-function resize() {
-
-  w = innerWidth;
-  h = innerHeight;
-  dpr = Math.min(devicePixelRatio || 1,2);
-
-  canvas.width = w * dpr;
-  canvas.height = h * dpr;
-
+function resize(){
+  w=innerWidth;h=innerHeight;dpr=Math.min(devicePixelRatio||1,2);
+  canvas.width=w*dpr;canvas.height=h*dpr;
   ctx.setTransform(dpr,0,0,dpr,0,0);
-
-  stars = Array.from({
-    length: Math.min(240,Math.floor(w*h/3000))
-  },()=>({
-
-    x: Math.random()*w,
-    y: Math.random()*h,
-
-    vx: (Math.random()-.5)*.22,
-    vy: (Math.random()-.5)*.22,
-
-    r: Math.random()*1.5+.3,
-    phase: Math.random()*6.28
-
+  stars=Array.from({length:Math.min(240,Math.floor(w*h/3000))},()=>({
+    x:Math.random()*w,y:Math.random()*h,
+    vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,
+    r:Math.random()*1.5+.3,phase:Math.random()*6.28
   }));
-
 }
 
 addEventListener('resize',resize);
-
 addEventListener('pointermove',e=>{
-
-  mouse.x = e.clientX;
-  mouse.y = e.clientY;
-
+  mouse.x=e.clientX;mouse.y=e.clientY;
 });
-
 addEventListener('pointerleave',()=>{
-
-  mouse.x = -1000;
-  mouse.y = -1000;
-
+  mouse.x=-1000;mouse.y=-1000;
 });
 
-
-// SHOOTING STARS
-
-function createShootingStar() {
-
+function createShootingStar(){
   shootingStars.push({
-
-    x: Math.random()*w,
-    y: Math.random()*h*.5,
-
-    vx: 5+Math.random()*5,
-    vy: 2+Math.random()*3,
-
-    life: 1
-
+    x:Math.random()*w,
+    y:Math.random()*h*.5,
+    vx:5+Math.random()*5,
+    vy:2+Math.random()*3,
+    life:1
   });
-
 }
 
 setInterval(createShootingStar,3500);
 
-
-// MAIN BACKGROUND ANIMATION
-
-function animate(time) {
-
+function animate(time){
   ctx.clearRect(0,0,w,h);
 
-  // Draw stars
-
-  for(let i=0;i<stars.length;i++){
-
-    const s = stars[i];
-
-    s.x += s.vx;
-    s.y += s.vy;
-
+  // Stars
+  for(const s of stars){
+    s.x+=s.vx;s.y+=s.vy;
     if(s.x<0)s.x=w;
     if(s.x>w)s.x=0;
     if(s.y<0)s.y=h;
     if(s.y>h)s.y=0;
 
-    const dx = mouse.x-s.x;
-    const dy = mouse.y-s.y;
+    const dx=mouse.x-s.x;
+    const dy=mouse.y-s.y;
+    const dist=Math.hypot(dx,dy);
 
-    const distance = Math.hypot(dx,dy);
-
-    // Mouse interaction
-
-    if(distance<130 && distance>0){
-
-      const force = (130-distance)/130*.035;
-
-      s.x -= dx*force;
-      s.y -= dy*force;
-
+    if(dist<130&&dist>0){
+      const force=(130-dist)/130*.035;
+      s.x-=dx*force;
+      s.y-=dy*force;
     }
 
-    const alpha = .35+.5*(
-      .5+.5*Math.sin(time*.001+s.phase)
-    );
-
+    const alpha=.35+.5*(.5+.5*Math.sin(time*.001+s.phase));
     ctx.beginPath();
-    ctx.fillStyle = `rgba(255,160,80,${alpha})`;
+    ctx.fillStyle=`rgba(255,160,80,${alpha})`;
     ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
     ctx.fill();
-
   }
 
   // Constellation lines
-
   for(let i=0;i<stars.length;i++){
-
     for(let j=i+1;j<stars.length;j++){
+      const a=stars[i],b=stars[j];
+      const dist=Math.hypot(a.x-b.x,a.y-b.y);
 
-      const a = stars[i];
-      const b = stars[j];
-
-      const distance = Math.hypot(
-        a.x-b.x,
-        a.y-b.y
-      );
-
-      if(distance<95){
-
+      if(dist<95){
         ctx.beginPath();
-
-        ctx.strokeStyle =
-          `rgba(255,93,0,${(1-distance/95)*.13})`;
-
+        ctx.strokeStyle=`rgba(255,93,0,${(1-dist/95)*.13})`;
         ctx.lineWidth=.5;
-
         ctx.moveTo(a.x,a.y);
         ctx.lineTo(b.x,b.y);
-
         ctx.stroke();
-
       }
-
     }
-
   }
 
   // Shooting stars
-
-  shootingStars.forEach(s=>{
-
-    s.x += s.vx;
-    s.y += s.vy;
-    s.life -= .012;
+  for(const s of shootingStars){
+    s.x+=s.vx;
+    s.y+=s.vy;
+    s.life-=.012;
 
     ctx.beginPath();
-
-    ctx.strokeStyle =
-      `rgba(255,93,0,${Math.max(0,s.life)})`;
-
+    ctx.strokeStyle=`rgba(255,93,0,${Math.max(0,s.life)})`;
     ctx.lineWidth=1.5;
-
     ctx.moveTo(s.x,s.y);
     ctx.lineTo(s.x-s.vx*9,s.y-s.vy*9);
-
     ctx.stroke();
+  }
 
-  });
+  shootingStars=shootingStars.filter(s=>s.life>0);
 
-  shootingStars =
-    shootingStars.filter(s=>s.life>0);
-
-  // Orange particles around cursor
-
+  // Particles around cursor
   if(mouse.x>-100){
-
     for(let i=0;i<2;i++){
-
-      const px=mouse.x+(Math.random()-.5)*30;
-      const py=mouse.y+(Math.random()-.5)*30;
-
       ctx.beginPath();
-
       ctx.fillStyle='rgba(255,93,0,.35)';
-
       ctx.arc(
-        px,
-        py,
+        mouse.x+(Math.random()-.5)*30,
+        mouse.y+(Math.random()-.5)*30,
         Math.random()*1.5,
-        0,
-        Math.PI*2
+        0,Math.PI*2
       );
-
       ctx.fill();
-
     }
-
   }
 
   requestAnimationFrame(animate);
-
 }
 
 resize();
 requestAnimationFrame(animate);
 
-
-// TAB SWITCHING
-
+// Tab switching
 document.querySelectorAll('nav button').forEach(btn=>{
-
   btn.addEventListener('click',()=>{
-
-    if(btn.classList.contains('active')) return;
+    if(btn.classList.contains('active'))return;
 
     document.querySelectorAll('nav button').forEach(b=>{
-
       b.classList.toggle('active',b===btn);
-
     });
 
     document.querySelectorAll('.tab').forEach(tab=>{
-
-      tab.classList.toggle(
-        'active',
-        tab.id===btn.dataset.tab
-      );
-
+      tab.classList.toggle('active',tab.id===btn.dataset.tab);
     });
-
   });
-
 });
-
 </script>
-
 </body>
 </html>
