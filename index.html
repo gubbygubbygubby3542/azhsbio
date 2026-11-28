@@ -4,26 +4,32 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#050509">
-<title>(azh) — Profile</title>
+<meta name="theme-color" content="#080604">
+<title>azh — Profile</title>
+
 <style>
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap');
 
 :root {
-  --accent: #b8a5ff;
-  --bg: #050509;
-  --panel: rgba(13,12,20,.78);
-  --line: rgba(190,170,255,.17);
-  --text: #eeeaf8;
-  --muted: #928da2;
+  --accent: #ff963d;
+  --bg: #080604;
+  --panel: rgba(16,12,9,.88);
+  --line: rgba(255,150,61,.2);
+  --text: #f5eee8;
+  --muted: #a3978c;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse at 15% 20%, #241409 0%, transparent 42%),
+    radial-gradient(ellipse at 85% 75%, #1b1009 0%, transparent 45%),
+    #080604;
   color: var(--text);
   font-family: 'IBM Plex Mono', monospace;
   font-size: 12px;
@@ -35,23 +41,8 @@ body {
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: -2;
-  pointer-events: none;
-}
-
-.glow {
-  position: fixed;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  background: radial-gradient(circle,rgba(132,93,255,.18),rgba(74,45,140,.08) 38%,transparent 70%);
-  transform: translate(-50%,-50%);
-  left: 50%;
-  top: 45%;
   z-index: -1;
   pointer-events: none;
-  filter: blur(12px);
-  transition: opacity .3s;
 }
 
 .shell {
@@ -64,7 +55,7 @@ body {
   border: 1px solid var(--line);
   border-radius: 25px;
   background: var(--panel);
-  box-shadow: 0 0 35px rgba(120,83,255,.09),0 18px 65px #0009;
+  box-shadow: 0 18px 65px #0009;
   backdrop-filter: blur(16px);
   overflow: hidden;
   animation: rise .85s cubic-bezier(.2,.8,.2,1) both;
@@ -78,18 +69,18 @@ body {
 .avatar {
   width: 88px;
   height: 88px;
-  border: 1px solid rgba(210,195,255,.5);
+  border: 1px solid rgba(255,175,105,.6);
   border-radius: 50%;
   margin: 0 auto 13px;
-  background: radial-gradient(circle at 38% 30%,#574b76,#171323 62%,#09080e);
-  box-shadow: 0 0 22px rgba(166,132,255,.22),inset 0 0 18px #fff1;
+  background: radial-gradient(circle at 38% 30%,#76502f,#211309 62%,#090604);
+  box-shadow: inset 0 0 18px #fff1;
   overflow: hidden;
-  transition: transform .35s,box-shadow .35s;
+  transition: transform .35s,border-color .35s;
 }
 
 .avatar:hover {
   transform: scale(1.07) rotate(4deg);
-  box-shadow: 0 0 34px rgba(166,132,255,.45);
+  border-color: #ff963d;
 }
 
 .avatar img {
@@ -100,10 +91,11 @@ body {
 
 h1 {
   font-family: 'Space Grotesk',sans-serif;
-  font-size: 27px;
-  letter-spacing: .5px;
+  font-size: 29px;
+  letter-spacing: 1px;
   margin: 0;
   font-weight: 600;
+  color: #ffad65;
 }
 
 nav {
@@ -116,22 +108,21 @@ nav {
 }
 
 nav button {
-  position: relative;
   background: rgba(255,255,255,.025);
   border: 1px solid transparent;
   border-radius: 999px;
-  color: #aaa4b8;
+  color: #b4a69a;
   font: inherit;
   padding: 9px 19px;
   cursor: pointer;
-  transition: transform .22s,background .22s,color .22s,border-color .22s,box-shadow .22s;
+  transition: .25s ease;
 }
 
 nav button:hover {
-  transform: translateY(-2px);
+  transform: translateY(-3px);
   border-color: var(--line);
   color: white;
-  box-shadow: 0 5px 18px #9a7aff22;
+  background: rgba(255,150,61,.1);
 }
 
 nav button:active {
@@ -139,10 +130,9 @@ nav button:active {
 }
 
 nav button.active {
-  background: rgba(184,165,255,.16);
-  border-color: rgba(184,165,255,.38);
-  color: #f1eaff;
-  box-shadow: 0 0 18px rgba(164,130,255,.12);
+  background: rgba(255,150,61,.16);
+  border-color: rgba(255,150,61,.5);
+  color: #ffb574;
 }
 
 .content {
@@ -152,7 +142,7 @@ nav button.active {
 
 .tab {
   display: none;
-  animation: tabIn .38s cubic-bezier(.2,.8,.2,1);
+  animation: tabIn .38s ease;
 }
 
 .tab.active {
@@ -170,17 +160,16 @@ nav button.active {
   min-width: 145px;
   text-align: center;
   padding: 14px 18px;
-  border: 1px solid rgba(190,170,255,.16);
+  border: 1px solid rgba(255,150,61,.2);
   border-radius: 17px;
   background: rgba(255,255,255,.035);
-  transition: transform .25s,border-color .25s,background .25s,box-shadow .25s;
+  transition: .25s ease;
 }
 
 .detail:hover {
   transform: translateY(-4px);
-  border-color: rgba(190,170,255,.5);
-  background: rgba(184,165,255,.08);
-  box-shadow: 0 9px 24px #8f70ff19;
+  border-color: #ff963d;
+  background: rgba(255,150,61,.08);
 }
 
 .detail small {
@@ -193,7 +182,7 @@ nav button.active {
 .detail strong {
   font-size: 14px;
   font-weight: 500;
-  color: #f3efff;
+  color: #ffbd85;
 }
 
 .friend-grid {
@@ -206,43 +195,42 @@ nav button.active {
   display: flex;
   align-items: center;
   gap: 11px;
-  border: 1px solid rgba(190,170,255,.14);
+  border: 1px solid rgba(255,150,61,.17);
   border-radius: 16px;
   background: rgba(255,255,255,.025);
   padding: 12px;
-  color: #e6e0f3;
-  transition: transform .25s,border-color .25s,background .25s,box-shadow .25s;
+  color: #f0e5db;
+  transition: .25s ease;
 }
 
 .friend:hover {
   transform: translateY(-4px) scale(1.015);
-  border-color: rgba(190,170,255,.45);
-  background: rgba(184,165,255,.07);
-  box-shadow: 0 8px 22px #8f70ff16;
+  border-color: #ff963d;
+  background: rgba(255,150,61,.08);
 }
 
 .friend-avatar {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(140deg,#625487,#191323);
-  border: 1px solid #9885c9;
+  background: linear-gradient(140deg,#995c2c,#29170b);
+  border: 1px solid #c78349;
   display: grid;
   place-items: center;
-  color: #f2eaff;
+  color: #fff0df;
   font-size: 12px;
 }
 
 .friend small {
   display: block;
-  color: #817a91;
+  color: #a3978c;
   margin-top: 4px;
   font-size: 10px;
 }
 
 .footer {
   text-align: center;
-  color: #595468;
+  color: #776354;
   font-size: 10px;
   margin: 13px 0 0;
   letter-spacing: .5px;
@@ -252,32 +240,34 @@ nav button.active {
   from {
     opacity: 0;
     transform: translateY(18px) scale(.985);
-    filter: blur(5px);
   }
   to {
     opacity: 1;
     transform: none;
-    filter: blur(0);
   }
 }
 
 @keyframes tabIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media(max-width:480px) {
   .shell { margin-top: 30px; }
   .content { padding: 20px 13px; }
   .friend-grid { grid-template-columns: 1fr; }
-  .profile-head { padding-top: 25px; }
 }
 
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after {
     animation-duration:.01ms!important;
     transition-duration:.01ms!important;
-    scroll-behavior:auto!important;
   }
 }
 </style>
@@ -286,91 +276,91 @@ nav button.active {
 <body>
 
 <canvas id="space"></canvas>
-<div class="glow" id="glow"></div>
 
 <main class="shell">
 
-  <section class="panel">
+<section class="panel">
 
-    <header class="profile-head">
-      <div class="avatar" id="avatar">
-        <img id="avatarImg" alt="" hidden>
-      </div>
-      <h1>(azh)</h1>
-    </header>
+<header class="profile-head">
 
-    <nav aria-label="Profile sections">
-      <button class="active" data-tab="home">Home</button>
-      <button data-tab="friends">Friends</button>
-    </nav>
+<div class="avatar">
+  <img id="avatarImg" alt="" hidden>
+</div>
 
-    <div class="content">
+<h1>azh</h1>
 
-      <section class="tab active" id="home">
-        <div class="details">
+</header>
 
-          <div class="detail">
-            <small>AGE</small>
-            <strong>14</strong>
-          </div>
+<nav>
+  <button class="active" data-tab="home">Home</button>
+  <button data-tab="friends">Friends</button>
+</nav>
 
-          <div class="detail">
-            <small>BIRTHDAY</small>
-            <strong>10/22</strong>
-          </div>
+<div class="content">
 
-        </div>
-      </section>
+<section class="tab active" id="home">
 
-      <section class="tab" id="friends">
+<div class="details">
 
-        <div class="friend-grid">
+<div class="detail">
+  <small>AGE</small>
+  <strong>14</strong>
+</div>
 
-          <div class="friend">
-            <div class="friend-avatar">A</div>
-            <div>Azh<small>best friend</small></div>
-          </div>
+<div class="detail">
+  <small>BIRTHDAY</small>
+  <strong>10/22</strong>
+</div>
 
-          <div class="friend">
-            <div class="friend-avatar">C</div>
-            <div>Conscript<small>friend</small></div>
-          </div>
+</div>
+</section>
 
-          <div class="friend">
-            <div class="friend-avatar">F</div>
-            <div>Friend 03<small>friend</small></div>
-          </div>
+<section class="tab" id="friends">
 
-          <div class="friend">
-            <div class="friend-avatar">F</div>
-            <div>Friend 04<small>friend</small></div>
-          </div>
+<div class="friend-grid">
 
-        </div>
+<div class="friend">
+  <div class="friend-avatar">A</div>
+  <div>Azh<small>best friend</small></div>
+</div>
 
-      </section>
+<div class="friend">
+  <div class="friend-avatar">C</div>
+  <div>Conscript<small>friend</small></div>
+</div>
 
-    </div>
-  </section>
+<div class="friend">
+  <div class="friend-avatar">F</div>
+  <div>Friend 03<small>friend</small></div>
+</div>
 
-  <div class="footer">✦ (azh) ✦</div>
+<div class="friend">
+  <div class="friend-avatar">F</div>
+  <div>Friend 04<small>friend</small></div>
+</div>
+
+</div>
+</section>
+
+</div>
+</section>
+
+<div class="footer">✦ azh ✦</div>
 
 </main>
 
 <script>
 
-// INTERACTIVE STARFIELD
+// INTERACTIVE BACKGROUND
 
 const canvas = document.getElementById('space');
 const ctx = canvas.getContext('2d');
-const glow = document.getElementById('glow');
 
-let w = innerWidth;
-let h = innerHeight;
-let dpr = Math.min(devicePixelRatio || 1,2);
+let w, h, dpr;
 let stars = [];
+let shootingStars = [];
 
-let pointer = {
+let mouse = {
   x: -1000,
   y: -1000
 };
@@ -379,7 +369,6 @@ function resize() {
 
   w = innerWidth;
   h = innerHeight;
-
   dpr = Math.min(devicePixelRatio || 1,2);
 
   canvas.width = w * dpr;
@@ -387,17 +376,15 @@ function resize() {
 
   ctx.setTransform(dpr,0,0,dpr,0,0);
 
-  stars = Array.from({
-    length: Math.min(180,Math.floor(w*h/4200))
-  },()=>({
+  stars = Array.from({length: Math.min(240,Math.floor(w*h/3000))},()=>({
 
     x: Math.random()*w,
     y: Math.random()*h,
 
-    vx: (Math.random()-.5)*.17,
-    vy: (Math.random()-.5)*.17,
+    vx: (Math.random()-.5)*.22,
+    vy: (Math.random()-.5)*.22,
 
-    r: Math.random()*1.35+.35,
+    r: Math.random()*1.5+.3,
     phase: Math.random()*6.28
 
   }));
@@ -408,27 +395,47 @@ addEventListener('resize',resize);
 
 addEventListener('pointermove',e=>{
 
-  pointer.x = e.clientX;
-  pointer.y = e.clientY;
-
-  glow.style.left = e.clientX+'px';
-  glow.style.top = e.clientY+'px';
-  glow.style.opacity = '1';
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
 
 });
 
 addEventListener('pointerleave',()=>{
 
-  pointer.x = -1000;
-  pointer.y = -1000;
-
-  glow.style.opacity = '.65';
+  mouse.x = -1000;
+  mouse.y = -1000;
 
 });
 
-function frame(t) {
+
+// SHOOTING STARS
+
+function createShootingStar() {
+
+  shootingStars.push({
+
+    x: Math.random()*w,
+    y: Math.random()*h*.5,
+
+    vx: 5+Math.random()*5,
+    vy: 2+Math.random()*3,
+
+    life: 1
+
+  });
+
+}
+
+setInterval(createShootingStar,3500);
+
+
+// MAIN BACKGROUND ANIMATION
+
+function animate(time) {
 
   ctx.clearRect(0,0,w,h);
+
+  // Draw stars
 
   for(let i=0;i<stars.length;i++){
 
@@ -442,55 +449,111 @@ function frame(t) {
     if(s.y<0)s.y=h;
     if(s.y>h)s.y=0;
 
-    const dx = pointer.x-s.x;
-    const dy = pointer.y-s.y;
-    const dist = Math.hypot(dx,dy);
+    const dx = mouse.x-s.x;
+    const dy = mouse.y-s.y;
 
-    if(dist<125 && dist>0){
+    const distance = Math.hypot(dx,dy);
 
-      const force = (125-dist)/125*.028;
+    // Mouse interaction
+
+    if(distance<130 && distance>0){
+
+      const force = (130-distance)/130*.035;
 
       s.x -= dx*force;
       s.y -= dy*force;
 
     }
 
-    const alpha = .32+.45*(.5+.5*Math.sin(t*.0008+s.phase));
+    const alpha = .35+.5*(.5+.5*Math.sin(time*.001+s.phase));
 
     ctx.beginPath();
-
-    ctx.fillStyle = `rgba(220,210,255,${alpha})`;
-
-    ctx.shadowBlur = dist<140 ? 12 : 5;
-    ctx.shadowColor = 'rgba(160,125,255,.8)';
-
+    ctx.fillStyle = `rgba(255,195,145,${alpha})`;
     ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
     ctx.fill();
 
-    if(dist<125){
+  }
 
-      ctx.beginPath();
+  // Constellation lines
 
-      ctx.strokeStyle = `rgba(174,150,255,${(1-dist/125)*.18})`;
-      ctx.lineWidth = .6;
+  for(let i=0;i<stars.length;i++){
 
-      ctx.moveTo(s.x,s.y);
-      ctx.lineTo(pointer.x,pointer.y);
+    for(let j=i+1;j<stars.length;j++){
 
-      ctx.stroke();
+      const a = stars[i];
+      const b = stars[j];
+
+      const distance = Math.hypot(a.x-b.x,a.y-b.y);
+
+      if(distance<95){
+
+        ctx.beginPath();
+
+        ctx.strokeStyle = `rgba(255,160,90,${(1-distance/95)*.13})`;
+
+        ctx.lineWidth=.5;
+
+        ctx.moveTo(a.x,a.y);
+        ctx.lineTo(b.x,b.y);
+
+        ctx.stroke();
+
+      }
 
     }
 
   }
 
-  ctx.shadowBlur = 0;
+  // Shooting stars
 
-  requestAnimationFrame(frame);
+  shootingStars.forEach((s,i)=>{
+
+    s.x += s.vx;
+    s.y += s.vy;
+    s.life -= .012;
+
+    ctx.beginPath();
+
+    ctx.strokeStyle = `rgba(255,175,110,${Math.max(0,s.life)})`;
+
+    ctx.lineWidth=1.5;
+
+    ctx.moveTo(s.x,s.y);
+    ctx.lineTo(s.x-s.vx*9,s.y-s.vy*9);
+
+    ctx.stroke();
+
+  });
+
+  shootingStars = shootingStars.filter(s=>s.life>0);
+
+  // Orange particles around the cursor
+
+  if(mouse.x>-100){
+
+    for(let i=0;i<2;i++){
+
+      const px=mouse.x+(Math.random()-.5)*30;
+      const py=mouse.y+(Math.random()-.5)*30;
+
+      ctx.beginPath();
+
+      ctx.fillStyle='rgba(255,155,80,.35)';
+
+      ctx.arc(px,py,Math.random()*1.5,0,Math.PI*2);
+
+      ctx.fill();
+
+    }
+
+  }
+
+  requestAnimationFrame(animate);
 
 }
 
 resize();
-requestAnimationFrame(frame);
+requestAnimationFrame(animate);
 
 
 // TAB SWITCHING
