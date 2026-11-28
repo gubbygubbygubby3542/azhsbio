@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -212,11 +211,20 @@ nav button.active{
   border-radius:50%;
   background:linear-gradient(140deg,#806b13,#29230b);
   border:1px solid var(--accent);
+  overflow:hidden;
   display:grid;
   place-items:center;
   color:#fff0df;
   font-size:12px;
   flex-shrink:0;
+}
+
+.friend-avatar img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  border-radius:50%;
+  display:block;
 }
 
 .friend small{
@@ -422,6 +430,7 @@ nav button.active{
       <small>AGE</small>
       <strong>14</strong>
     </div>
+
     <div class="detail">
       <small>BIRTHDAY</small>
       <strong>10/22</strong>
@@ -431,13 +440,56 @@ nav button.active{
 
 <section class="tab" id="friends">
   <div class="friend-grid">
-    <div class="friend"><div class="friend-avatar">A</div><div>a11t1<small>Best Friend</small></div></div>
-    <div class="friend"><div class="friend-avatar">N</div><div>nolan8420<small>Best Friend</small></div></div>
-    <div class="friend"><div class="friend-avatar">D</div><div>duckdabro<small>Best Friend</small></div></div>
-    <div class="friend"><div class="friend-avatar">I</div><div>insomnia<small>Best Friend</small></div></div>
-    <div class="friend"><div class="friend-avatar">P</div><div>phg<small>Friend</small></div></div>
-    <div class="friend"><div class="friend-avatar">F</div><div>fartboy<small>Friend</small></div></div>
-    <div class="friend"><div class="friend-avatar">D</div><div>drip<small>Friend</small></div></div>
+
+    <div class="friend">
+      <div class="friend-avatar">
+        <img src="a11t1.png" alt="a11t1">
+      </div>
+      <div>a11t1<small>Best Friend</small></div>
+    </div>
+
+    <div class="friend">
+      <div class="friend-avatar">
+        <img src="nolan8420.png" alt="nolan8420">
+      </div>
+      <div>nolan8420<small>Best Friend</small></div>
+    </div>
+
+    <div class="friend">
+      <div class="friend-avatar">
+        <img src="duckdabro.png" alt="duckdabro">
+      </div>
+      <div>duckdabro<small>Best Friend</small></div>
+    </div>
+
+    <div class="friend">
+      <div class="friend-avatar">
+        <img src="insomnia.png" alt="insomnia">
+      </div>
+      <div>insomnia<small>Best Friend</small></div>
+    </div>
+
+    <div class="friend">
+      <div class="friend-avatar">
+        <img src="phg.png" alt="phg">
+      </div>
+      <div>phg<small>Friend</small></div>
+    </div>
+
+    <div class="friend">
+      <div class="friend-avatar">
+        <img src="fartboy.png" alt="fartboy">
+      </div>
+      <div>fartboy<small>Friend</small></div>
+    </div>
+
+    <div class="friend">
+      <div class="friend-avatar">
+        <img src="drip.png" alt="drip">
+      </div>
+      <div>drip<small>Friend</small></div>
+    </div>
+
   </div>
 </section>
 
