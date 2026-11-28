@@ -180,6 +180,35 @@ nav button.active{
   color:#FFE36B;
 }
 
+/* ABOUT ME */
+
+.about-box{
+  margin-top:16px;
+  padding:16px;
+  border:1px solid var(--line);
+  border-radius:17px;
+  background:rgba(255,255,255,.035);
+  transition:.25s ease;
+}
+
+.about-box:hover{
+  border-color:var(--accent);
+  background:rgba(255,208,0,.06);
+}
+
+.about-box h2{
+  color:var(--accent);
+  font-size:12px;
+  font-weight:500;
+  margin:0 0 12px;
+}
+
+.about-box p{
+  color:var(--text);
+  line-height:1.8;
+  margin:0;
+}
+
 .friend-grid{
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -425,6 +454,7 @@ nav button.active{
 <div class="content">
 
 <section class="tab active" id="home">
+
   <div class="details">
     <div class="detail">
       <small>AGE</small>
@@ -436,6 +466,12 @@ nav button.active{
       <strong>10/22</strong>
     </div>
   </div>
+
+  <div class="about-box">
+    <h2>ABOUT ME</h2>
+    <p>i like apples</p>
+  </div>
+
 </section>
 
 <section class="tab" id="friends">
